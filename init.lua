@@ -25,6 +25,13 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
+require("nvim-tree").setup({
+  view = {
+    side = "right",  -- positions the file tree on the right
+  },
+  -- You can add other customizations here if needed
+})
+
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
@@ -35,3 +42,24 @@ require "nvchad.autocmds"
 vim.schedule(function()
   require "mappings"
 end)
+
+-- Função para alternar inlay hints
+function ToggleInlayHints()
+  local clients = vim.lsp.get_clients()
+  for _, client in pairs(clients) do
+    if client.server_capabilities.inlayHintProvider then
+      if vim.lsp.inlay_hint.is_enabled() then
+        vim.lsp.inlay_hint.enable(false)
+        print("Inlay hints disabled")
+      else
+        vim.lsp.inlay_hint.enable(true)
+        print("Inlay hints enabled")
+      end
+      return
+    end
+  end
+  print("No inlay hint support found for the current LSP client.")
+end
+
+vim.api.nvim_set_keymap('n', '<Leader>i', ':lua ToggleInlayHints()<CR>', { noremap = true, silent = true })
+

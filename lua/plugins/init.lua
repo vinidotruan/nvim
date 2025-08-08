@@ -12,6 +12,24 @@ return {
       require "configs.lspconfig"
     end,
   },
+  { 'wakatime/vim-wakatime', lazy = false },
+  {
+    "jose-elias-alvarez/null-ls.nvim",
+    lazy = true,
+    event = "BufReadPre",
+    config = function()
+      local null_ls = require("null-ls")
+      null_ls.setup({
+        sources = {
+          null_ls.builtins.formatting.prettier,
+        },
+      })
+    end
+  },
+  {
+    "jwalton512/vim-blade",
+    ft = { "blade" },
+  },
 
   -- {
   -- 	"nvim-treesitter/nvim-treesitter",
