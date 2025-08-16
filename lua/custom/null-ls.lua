@@ -8,8 +8,13 @@ null_ls.setup({
   sources = {
     null_ls.builtins.formatting.prettier.with({
       -- Especifica que o Prettier deve usar o parser 'blade' para arquivos .blade.php
-      filetypes = { "javascript", "typescript", "css", "html", "json", "php", "blade" },
+      filetypes = { "javascript", "typescript", "css", "html", "json", "blade" },
       extra_filetypes = { "blade" },
+    }),
+    null_ls.builtins.diagnostics.phpcs.with({
+      prefer_local = "vendor/bin",
+      extra_args = { "--standard=PSR12", "--report=json", "--cache=.phpcs-cache","--exclude=PEAR.WhiteSpace.ScopeIndent,PEAR.WhiteSpace.ObjectOperatorIndent",},
+      method = null_ls.methods.DIAGNOSTICS_ON_SAVE,
     }),
   },
   -- Configura o format on save
@@ -25,3 +30,4 @@ null_ls.setup({
     end
   end,
 })
+

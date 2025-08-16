@@ -23,7 +23,6 @@ function M.setup()
       css = { "prettier" },
       scss = { "prettier" },
       json = { "prettier" },
-      php = { "prettier" },
       -- Adicione outros filetypes conforme necessário
     },
     -- Configurações globais dos formatadores
